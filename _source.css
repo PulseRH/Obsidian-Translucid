@@ -911,8 +911,8 @@ settings:
     top: 0;
     left: 0;
     right: 0;
-    /* Reuse the 4px above the centred 32px pills; add no layout space. */
-    height: 4px;
+    /* Overlay the top 10px without changing tab or push-down geometry. */
+    height: 10px;
     z-index: 2;
     background: transparent;
     pointer-events: all !important;

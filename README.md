@@ -15,10 +15,9 @@ A translucent glass theme for Obsidian, consolidated from 13 personal snippets.
 
 ### Push-down tab bar drag areas
 With **Full-width tab bar, expand on hover (push-down)** enabled, drag the window
-from the gaps between tabs or the existing 4 px above the centred pills, even
-when the row is full. An invisible pseudo-element supplies that top grab area
-without adding space. The bar and page push-down stay at 40 px; tabs and their
-buttons stay clickable. **Style Settings → Translucid → Tabs, titlebar & vault →
+from the gaps between tabs or the top 10 px of the bar, even when the row is full.
+The invisible grab area includes the upper 6 px of the pills. Click below that
+strip to select or reorder tabs. The bar and push-down stay at 40 px. **Style Settings → Translucid → Tabs, titlebar & vault →
 Tab gap** controls the space between tabs.
 The bar slides away after the configured hide delay when you leave the window.
 Windows also stops reporting hover over native drag areas, so grab a gap or
