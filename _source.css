@@ -2390,6 +2390,19 @@ settings:
 }
 
 @layer mobileproperties {
+  /* Native floating navigation masks the whole root split. That makes a
+     backdrop root around BOTH the header and its source, leaving a sharp
+     copy under the blur. Keep the native bottom fade on the content sibling
+     instead; this feature replaces the native top opacity fade with blur. */
+  body.is-phone.tld-mobile-nav-gradient:is(.is-floating-nav, .auto-full-screen) .workspace-split.mod-root {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  body.is-phone.tld-mobile-nav-gradient:is(.is-floating-nav, .auto-full-screen) .workspace-split.mod-root .workspace-leaf-content > .view-content {
+    -webkit-mask-image: var(--view-bottom-fade-mask, none);
+    mask-image: var(--view-bottom-fade-mask, none);
+  }
+
   /* Two blur passes keep the sharp source from showing through the strong
      pass's fade. Both paint behind controls in the existing header context.
      Leave ::after to Obsidian when its hidden-nav hit area is active. */

@@ -21,6 +21,8 @@ showing through as a halo. **Top bar blur strength** controls the blur;
 **Top bar fade length** controls how far it fades into the page. Disabled by default.
 The effect covers the safe area and follows native bar hiding without changing
 button positions, tap targets or the glass sidebar.
+For floating navigation, the native bottom fade is applied to page content
+instead of its parent, allowing the top blur to defocus text correctly.
 
 ## Architecture
 The theme is a normal **unlayered** stylesheet. Ordering is by SOURCE POSITION —
