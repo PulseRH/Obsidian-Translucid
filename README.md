@@ -13,6 +13,17 @@ A translucent glass theme for Obsidian, consolidated from 13 personal snippets.
 - `_build.ps1` — assembles `theme.css` from these three local source files.
 - `manifest.json` — theme metadata.
 
+### Push-down tab bar drag areas
+With **Full-width tab bar, expand on hover (push-down)** enabled, drag the window
+from the gaps between tabs or the existing 4 px above the centred pills, even
+when the row is full. An invisible pseudo-element supplies that top grab area
+without adding space. The bar and page push-down stay at 40 px; tabs and their
+buttons stay clickable. **Style Settings → Translucid → Tabs, titlebar & vault →
+Tab gap** controls the space between tabs.
+The bar stays open over native drag areas. It also stays open while the pointer
+is outside a focused window, closes on focus loss, and resumes the usual hide
+delay when the pointer returns to note content.
+
 ### Mobile top bar
 Enable **Style Settings → Translucid → Mobile navigation → Top bar gradient blur**
 to frost the top mobile navigation bar. Two overlapping passes use curved fades

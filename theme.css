@@ -239,7 +239,7 @@ settings:
   -
     id: tld-tabbar-hide-delay
     title: Tab bar hide delay
-    description: How long the push-down tab bar stays open after the pointer leaves it. The empty area right of the tabs drags the window; hovering it starts this timer, so a longer delay gives more time to grab it.
+    description: How long the push-down tab bar stays open after the pointer returns to the note or another interface area.
     type: variable-number-slider
     default: 400
     min: 0
@@ -249,7 +249,7 @@ settings:
   -
     id: tld-tab-gap
     title: Tab gap
-    description: Space between tabs in the main tab bar.
+    description: Space between tabs in the main tab bar. In push-down mode, these gaps also drag the window.
     type: variable-number-slider
     default: 8
     min: 0
@@ -2864,7 +2864,8 @@ body.theme-light {
   }
   body.tld-tab-pushdown:not(.is-mobile) .workspace-tab-header-container:hover,
   body.tld-tab-pushdown:not(.is-mobile) .workspace-tabs:hover:not(:has(.view-content:hover)) > .workspace-tab-header-container,
-  body.tld-tab-pushdown:not(.is-mobile):has(.titlebar:hover) .workspace-tab-header-container {
+  body.tld-tab-pushdown:not(.is-mobile):has(.titlebar:hover) .workspace-tab-header-container,
+  body.is-focused.tld-tab-pushdown:not(.is-mobile):not(:hover) .workspace-split.mod-root .workspace-tabs.mod-active > .workspace-tab-header-container {
     max-height: 40px !important;
     opacity: 1;
     pointer-events: all !important;
@@ -2874,30 +2875,36 @@ body.theme-light {
       max-height 250ms ease-in-out 0ms,
       opacity 200ms ease-in-out 0ms !important;
   }
-  /* Keep the bar open while the pointer is on the tabs. In a frameless window
-     Electron hands `-webkit-app-region: drag` areas to the OS, so they never get
-     :hover — Obsidian marks the container and the gaps between tabs as drag,
-     which collapsed the bar when hovering between/above the tabs. Those are
-     no-drag now; the empty spacer right of the tabs stays a drag handle for
-     moving the window (hovering it starts the hide delay, so grab it within
-     --tld-tabbar-hide-delay). */
-  body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container,
-  body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container-inner {
+  /* Native caption hit areas suppress ALL document :hover, including body.
+     The focused/no-hover branch above and below keeps the bar and push-down
+     paired while grabbing a gap or the top strip. It also retains the bar
+     when the pointer leaves the focused window; losing focus closes it.
+     Returning to note content restores the normal hide delay. */
+  body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container {
     -webkit-app-region: no-drag !important;
   }
+  body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container-inner,
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-spacer {
     -webkit-app-region: drag !important;
+  }
+  body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root :is(
+    .workspace-tab-header, .workspace-tab-header-new-tab,
+    .workspace-tab-header-tab-list, .sidebar-toggle-button
+  ) {
+    -webkit-app-region: no-drag !important;
   }
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container::before {
     content: "";
     position: absolute;
-    bottom: 0;
+    top: 0;
     left: 0;
     right: 0;
-    height: 70px;
-    z-index: 0;
+    /* Reuse the 4px above the centred 32px pills; add no layout space. */
+    height: 4px;
+    z-index: 2;
     background: transparent;
     pointer-events: all !important;
+    -webkit-app-region: drag !important;
   }
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container {
     background-color: var(--background-secondary) !important;
@@ -2913,6 +2920,9 @@ body.theme-light {
     display: flex !important;
     flex: 0 1 auto !important;
     width: auto !important;
+  }
+  body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tabs.mod-active > .workspace-tab-header-container {
+    z-index: 61;
   }
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header {
     margin: 0 !important;
@@ -2935,6 +2945,7 @@ body.theme-light {
     margin: 0 !important;
     height: 40px;
     align-items: center;
+    gap: var(--tld-tab-gap, 8px);
   }
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header {
     padding: 0 !important;
@@ -2975,7 +2986,8 @@ body.theme-light {
   }
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:has(.workspace-tab-header-container:hover) .workspace-leaf-content,
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:hover:not(:has(.view-content:hover)) .workspace-leaf-content,
-  body.tld-tab-pushdown:not(.is-mobile):has(.titlebar:hover) .workspace-split.mod-root .workspace-leaf-content {
+  body.tld-tab-pushdown:not(.is-mobile):has(.titlebar:hover) .workspace-split.mod-root .workspace-leaf-content,
+  body.is-focused.tld-tab-pushdown:not(.is-mobile):not(:hover) .workspace-split.mod-root .workspace-leaf-content {
     padding-top: 40px !important;
     transition: padding-top 250ms ease-in-out 0ms;
   }
