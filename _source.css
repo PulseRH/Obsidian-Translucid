@@ -239,7 +239,7 @@ settings:
   -
     id: tld-tabbar-hide-delay
     title: Tab bar hide delay
-    description: How long the push-down tab bar stays open after the pointer returns to the note or another interface area.
+    description: Time before the bar retracts when you leave it or the window. Native drag areas also start this timer.
     type: variable-number-slider
     default: 400
     min: 0
@@ -834,6 +834,7 @@ settings:
   body.tld-tab-pushdown:not(.is-mobile) {
     --titlebar-button-container-width: 0px;
     --window-controls-width: 0px;
+    --tld-tab-motion: 200ms cubic-bezier(0.25, 0.7, 0.3, 1);
   }
   body.tld-tab-pushdown:not(.is-mobile) .workspace-tabs.mod-top,
   body.tld-tab-pushdown:not(.is-mobile) .workspace-tabs.mod-top-right-space {
@@ -861,8 +862,7 @@ settings:
   }
   body.tld-tab-pushdown:not(.is-mobile) .workspace-tab-header-container:hover,
   body.tld-tab-pushdown:not(.is-mobile) .workspace-tabs:hover:not(:has(.view-content:hover)) > .workspace-tab-header-container,
-  body.tld-tab-pushdown:not(.is-mobile):has(.titlebar:hover) .workspace-tab-header-container,
-  body.is-focused.tld-tab-pushdown:not(.is-mobile):not(:hover) .workspace-split.mod-root .workspace-tabs.mod-active > .workspace-tab-header-container {
+  body.tld-tab-pushdown:not(.is-mobile):has(.titlebar:hover) .workspace-tab-header-container {
     max-height: 40px !important;
     opacity: 1;
     pointer-events: all !important;
@@ -872,13 +872,28 @@ settings:
       max-height 250ms ease-in-out 0ms,
       opacity 200ms ease-in-out 0ms !important;
   }
-  /* Native caption hit areas suppress ALL document :hover, including body.
-     The focused/no-hover branch above and below keeps the bar and push-down
-     paired while grabbing a gap or the top strip. It also retains the bar
-     when the pointer leaves the focused window; losing focus closes it.
-     Returning to note content restores the normal hide delay. */
+  /* Native window drag regions lose hover just like leaving the window.
+     Keep them available during the hide delay, then retire them with the bar. */
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container {
     -webkit-app-region: no-drag !important;
+    /* Slide a fixed-size row in step with the note. Avoid clipping the
+       tab pills or recalculating their layout throughout the animation. */
+    height: 40px !important;
+    max-height: 40px !important;
+    translate: 0 -100%;
+    visibility: hidden;
+    opacity: 1;
+    pointer-events: auto !important;
+    transition:
+      translate var(--tld-tab-motion) var(--tld-tabbar-hide-delay, 400ms),
+      visibility var(--tld-tab-motion) var(--tld-tabbar-hide-delay, 400ms) !important;
+  }
+  body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container:hover,
+  body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:hover:not(:has(.view-content:hover)) > .workspace-tab-header-container,
+  body.tld-tab-pushdown:not(.is-mobile):has(.titlebar:hover) .workspace-split.mod-root .workspace-tab-header-container {
+    translate: 0 0;
+    visibility: visible;
+    transition: translate var(--tld-tab-motion) !important;
   }
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container-inner,
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-spacer {
@@ -979,14 +994,13 @@ settings:
   /* push-down: slide main-pane content under the expanded bar */
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content {
     padding-top: 0 !important;
-    transition: padding-top 250ms ease-in-out var(--tld-tabbar-hide-delay, 400ms);
+    transition: padding-top var(--tld-tab-motion) var(--tld-tabbar-hide-delay, 400ms);
   }
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:has(.workspace-tab-header-container:hover) .workspace-leaf-content,
   body.tld-tab-pushdown:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:hover:not(:has(.view-content:hover)) .workspace-leaf-content,
-  body.tld-tab-pushdown:not(.is-mobile):has(.titlebar:hover) .workspace-split.mod-root .workspace-leaf-content,
-  body.is-focused.tld-tab-pushdown:not(.is-mobile):not(:hover) .workspace-split.mod-root .workspace-leaf-content {
+  body.tld-tab-pushdown:not(.is-mobile):has(.titlebar:hover) .workspace-split.mod-root .workspace-leaf-content {
     padding-top: 40px !important;
-    transition: padding-top 250ms ease-in-out 0ms;
+    transition: padding-top var(--tld-tab-motion);
   }
   body.tld-tab-pushdown:not(.is-mobile) .titlebar {
     max-height: 24px;

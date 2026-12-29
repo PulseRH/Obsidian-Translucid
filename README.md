@@ -20,9 +20,9 @@ when the row is full. An invisible pseudo-element supplies that top grab area
 without adding space. The bar and page push-down stay at 40 px; tabs and their
 buttons stay clickable. **Style Settings → Translucid → Tabs, titlebar & vault →
 Tab gap** controls the space between tabs.
-The bar stays open over native drag areas. It also stays open while the pointer
-is outside a focused window, closes on focus loss, and resumes the usual hide
-delay when the pointer returns to note content.
+The bar slides away after the configured hide delay when you leave the window.
+Windows also stops reporting hover over native drag areas, so grab a gap or
+the top strip within that delay. Crossing a gap briefly keeps the bar in place.
 
 ### Mobile top bar
 Enable **Style Settings → Translucid → Mobile navigation → Top bar gradient blur**
