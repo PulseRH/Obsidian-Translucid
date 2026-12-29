@@ -15,7 +15,9 @@ A translucent glass theme for Obsidian, consolidated from 13 personal snippets.
 
 ### Mobile top bar
 Enable **Style Settings → Translucid → Mobile navigation → Top bar gradient blur**
-to frost the top mobile navigation bar. **Top bar blur strength** controls the blur;
+to frost the top mobile navigation bar. Two overlapping passes blur content
+strongly near the bar, then lightly through the fade, keeping sharp text from
+showing through as a halo. **Top bar blur strength** controls the blur;
 **Top bar fade length** controls how far it fades into the page. Disabled by default.
 The effect covers the safe area and follows native bar hiding without changing
 button positions, tap targets or the glass sidebar.

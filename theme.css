@@ -4359,27 +4359,39 @@ body.theme-light {
     display: none;
   }
 
-  /* Paint behind controls in the header's existing stacking context. Preserve
-     native hidden-nav ::after and Android's above-header safe-area coverage. */
+  /* Two blur passes keep the sharp source from showing through the strong
+     pass's fade. Both paint behind controls in the existing header context.
+     Leave ::after to Obsidian when its hidden-nav hit area is active. */
   body.is-mobile.tld-mobile-nav-gradient .workspace-split.mod-root .view-header {
     background: transparent !important;
     overflow: visible;
   }
-  body.is-mobile.tld-mobile-nav-gradient .workspace-split.mod-root .view-header::before {
+  body.is-mobile.tld-mobile-nav-gradient .workspace-split.mod-root .view-header::before,
+  body.is-mobile:not(.is-hidden-nav).tld-mobile-nav-gradient .workspace-split.mod-root .view-header::after {
     content: "";
     position: absolute;
     inset-inline: 0;
     top: calc(-1 * max(var(--safe-area-inset-top, 0px), var(--view-header-top-offset, 0px)));
     bottom: calc(-1 * var(--tld-mobile-nav-fade, 48px));
     height: auto;
-    z-index: -1;
     pointer-events: none;
     background: transparent;
+  }
+  body.is-mobile.tld-mobile-nav-gradient .workspace-split.mod-root .view-header::before {
+    z-index: -2;
+    -webkit-backdrop-filter: blur(calc(var(--tld-mobile-nav-blur, 20px) / 4));
+    backdrop-filter: blur(calc(var(--tld-mobile-nav-blur, 20px) / 4));
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px) / 4), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px) / 4), transparent 100%);
+  }
+  body.is-mobile:not(.is-hidden-nav).tld-mobile-nav-gradient .workspace-split.mod-root .view-header::after {
+    z-index: -1;
     -webkit-backdrop-filter: blur(var(--tld-mobile-nav-blur, 20px));
     backdrop-filter: blur(var(--tld-mobile-nav-blur, 20px));
-    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px)), transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px)), transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px)), transparent calc(100% - var(--tld-mobile-nav-fade, 48px) / 4));
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px)), transparent calc(100% - var(--tld-mobile-nav-fade, 48px) / 4));
   }
+
   /* The phone workspace also applies backdrop blur (including Background
      Switcher). Keep that frost behind the UI, rather than making the whole
      workspace another backdrop root that blocks section-level blur. */
