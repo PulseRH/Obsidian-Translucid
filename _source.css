@@ -2403,10 +2403,21 @@ settings:
     mask-image: var(--view-bottom-fade-mask, none);
   }
 
-  /* Two blur passes keep the sharp source from showing through the strong
-     pass's fade. Both paint behind controls in the existing header context.
+  /* Curved, overlapping masks ramp the two passes across the entire header
+     and fade region, rather than switching strength at the bar's lower edge.
+     The light pass reaches farther down, smoothing the strong pass's tail.
      Leave ::after to Obsidian when its hidden-nav hit area is active. */
   body.is-mobile.tld-mobile-nav-gradient .workspace-split.mod-root .view-header {
+    --tld-mobile-nav-soft-mask: linear-gradient(to top,
+      transparent 0%, rgb(0 0 0 / 0.043) 5%, rgb(0 0 0 / 0.156) 10%,
+      rgb(0 0 0 / 0.316) 15%, rgb(0 0 0 / 0.5) 20%,
+      rgb(0 0 0 / 0.684) 25%, rgb(0 0 0 / 0.844) 30%,
+      rgb(0 0 0 / 0.957) 35%, #000 40%, #000 100%);
+    --tld-mobile-nav-strong-mask: linear-gradient(to top,
+      transparent 0%, transparent 15%, rgb(0 0 0 / 0.043) 25%,
+      rgb(0 0 0 / 0.156) 35%, rgb(0 0 0 / 0.316) 45%,
+      rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0.684) 65%,
+      rgb(0 0 0 / 0.844) 75%, rgb(0 0 0 / 0.957) 85%, #000 100%);
     background: transparent !important;
     overflow: visible;
   }
@@ -2425,15 +2436,15 @@ settings:
     z-index: -2;
     -webkit-backdrop-filter: blur(calc(var(--tld-mobile-nav-blur, 20px) / 4));
     backdrop-filter: blur(calc(var(--tld-mobile-nav-blur, 20px) / 4));
-    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px) / 4), transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px) / 4), transparent 100%);
+    -webkit-mask-image: var(--tld-mobile-nav-soft-mask);
+    mask-image: var(--tld-mobile-nav-soft-mask);
   }
   body.is-mobile:not(.is-hidden-nav).tld-mobile-nav-gradient .workspace-split.mod-root .view-header::after {
     z-index: -1;
     -webkit-backdrop-filter: blur(var(--tld-mobile-nav-blur, 20px));
     backdrop-filter: blur(var(--tld-mobile-nav-blur, 20px));
-    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px)), transparent calc(100% - var(--tld-mobile-nav-fade, 48px) / 4));
-    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px)), transparent calc(100% - var(--tld-mobile-nav-fade, 48px) / 4));
+    -webkit-mask-image: var(--tld-mobile-nav-strong-mask);
+    mask-image: var(--tld-mobile-nav-strong-mask);
   }
 
   /* The phone workspace also applies backdrop blur (including Background
