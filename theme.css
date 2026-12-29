@@ -35,12 +35,6 @@ settings:
     level: 1
     collapsed: false
   -
-    id: tld-accent-everywhere
-    title: Accent colour everywhere
-    description: Use the Appearance accent for active tabs, toolbar icons, headings, links, list markers and navigation selections, including Notebook Navigator.
-    type: class-toggle
-    default: false
-  -
     id: settings-glass-color
     title: Settings glass colour
     description: Overlay colour for the Settings window (light mode).
@@ -86,6 +80,98 @@ settings:
     max: 40
     step: 1
     format: '%'
+  -
+    id: translucid-accent-header
+    title: Accent colour by element
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: tld-accent-everywhere
+    title: Enable accent colours
+    description: Apply the Appearance accent to the elements selected below.
+    type: class-toggle
+    default: false
+  -
+    id: tld-accent-tabs
+    title: Active tab titles
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-tabicons
+    title: Active tab icons
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-tabfill
+    title: Active tab background
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-toolbar
+    title: Toolbar icons
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-title
+    title: Note title
+    type: class-toggle
+    default: false
+  -
+    id: tld-accent-headings
+    title: Note headings
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-links
+    title: Internal links
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-external
+    title: External links
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-markers
+    title: List markers
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-quotes
+    title: Quote borders
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-settings
+    title: Settings headings
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-category
+    title: Active Settings category
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-selection
+    title: Selected sidebar items
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-sideicons
+    title: Sidebar icons
+    type: class-toggle
+    default: false
+  -
+    id: tld-accent-sidetitles
+    title: Sidebar titles and group headings
+    type: class-toggle
+    default: false
+  -
+    id: tld-accent-sidetext
+    title: Sidebar text and file names
+    type: class-toggle
+    default: false
   -
     id: translucid-mobile-nav-header
     title: Mobile navigation
@@ -4121,50 +4207,77 @@ body.theme-light {
   body.tld-accent-everywhere {
     --tld-accent-ink: hsl(var(--accent-h), var(--accent-s), max(65%, var(--accent-l)));
     --tld-accent-selection: color-mix(in srgb, var(--color-accent) 25%, transparent);
-    --nav-item-background-active: var(--tld-accent-selection);
-    --nav-item-color-active: var(--tld-accent-ink);
-    --tab-text-color-active: var(--tld-accent-ink);
-    --tab-text-color-focused-active: var(--tld-accent-ink);
-    --tab-text-color-focused-active-current: var(--tld-accent-ink);
-    --tab-icon-color-active: var(--tld-accent-ink);
-    --tab-icon-color-focused-active: var(--tld-accent-ink);
-    --tab-icon-color-focused-active-current: var(--tld-accent-ink);
   }
   body.theme-light.tld-accent-everywhere {
     --tld-accent-ink: hsl(var(--accent-h), var(--accent-s), min(34%, var(--accent-l)));
   }
-  body.tld-accent-everywhere :is(.markdown-rendered, .markdown-source-view) {
+  body.tld-accent-everywhere.tld-accent-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+    color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-tabicons .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+    color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-tabfill .workspace-split.mod-root .workspace-tab-header-container-inner .workspace-tab-header.is-active {
+    background-color: var(--tld-accent-selection) !important;
+  }
+  body.tld-accent-everywhere.tld-accent-tabfill .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container-inner .workspace-tab-header.is-active .workspace-tab-header-inner {
+    background-color: var(--tld-accent-selection) !important;
+  }
+  body.tld-accent-everywhere.tld-accent-toolbar :is(.mod-root .view-header, .workspace-ribbon, .mobile-navbar, .mobile-toolbar, .status-bar, .bases-toolbar) {
+    --icon-color: var(--tld-accent-ink);
+    --icon-color-active: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-toolbar :is(.mod-root .view-header, .workspace-ribbon, .mobile-navbar, .mobile-toolbar, .status-bar, .bases-toolbar) .clickable-icon:not(.mod-warning):not([aria-disabled="true"]) {
+    color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-title .mod-root :is(.inline-title, .view-header-title) {
+    color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-headings :is(.markdown-rendered, .markdown-source-view) {
     --h1-color: var(--tld-accent-ink);
     --h2-color: var(--tld-accent-ink);
     --h3-color: var(--tld-accent-ink);
     --h4-color: var(--tld-accent-ink);
     --h5-color: var(--tld-accent-ink);
     --h6-color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-links :is(.markdown-rendered, .markdown-source-view) {
     --link-color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-external :is(.markdown-rendered, .markdown-source-view) {
     --link-external-color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-markers :is(.markdown-rendered, .markdown-source-view) {
     --list-marker-color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-quotes :is(.markdown-rendered, .markdown-source-view) {
     --blockquote-border-color: var(--color-accent);
   }
-  body.tld-accent-everywhere :is(.view-header, .workspace-ribbon, .mobile-navbar, .mobile-toolbar, .status-bar, .bases-toolbar) {
-    --icon-color: var(--tld-accent-ink);
-    --icon-color-active: var(--tld-accent-ink);
-  }
-  body.tld-accent-everywhere :is(.view-header, .workspace-ribbon, .mobile-navbar, .mobile-toolbar, .status-bar, .bases-toolbar) .clickable-icon:not(.mod-warning):not([aria-disabled="true"]),
-  body.tld-accent-everywhere .workspace-tab-header.is-active :is(.workspace-tab-header-inner-title, .workspace-tab-header-inner-icon),
-  body.tld-accent-everywhere .modal.mod-settings .vertical-tab-nav-item.is-active,
-  body.tld-accent-everywhere .modal.mod-settings .setting-item-heading .setting-item-name {
+  body.tld-accent-everywhere.tld-accent-settings .modal.mod-settings .setting-item-heading .setting-item-name {
     color: var(--tld-accent-ink);
   }
-  body.tld-accent-everywhere .workspace-split.mod-root .workspace-tab-header-container-inner .workspace-tab-header.is-active,
-  body.tld-accent-everywhere .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container-inner .workspace-tab-header.is-active .workspace-tab-header-inner {
-    background-color: var(--tld-accent-selection) !important;
+  body.tld-accent-everywhere.tld-accent-category .modal.mod-settings .vertical-tab-nav-item.is-active {
+    color: var(--tld-accent-ink);
   }
-  body.tld-accent-everywhere .notebook-navigator {
+  body.tld-accent-everywhere.tld-accent-selection :is(.mod-left-split, .mod-right-split, .workspace-drawer) {
+    --nav-item-background-active: var(--tld-accent-selection);
+    --nav-item-color-active: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-selection .notebook-navigator {
     --nn-theme-navitem-selected-bg: var(--tld-accent-selection);
     --nn-theme-file-selected-bg: var(--tld-accent-selection);
     --nn-theme-navitem-selected-icon-color: var(--tld-accent-ink);
     --nn-theme-navitem-selected-name-color: var(--tld-accent-ink);
     --nn-theme-file-selected-name-color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-sideicons :is(.mod-left-split, .mod-right-split, .workspace-drawer) :is(.clickable-icon, .tree-item-icon, .nav-folder-collapse-indicator, .workspace-tab-header-inner-icon, .nn-icon-button, .nn-navitem-icon, .nn-pane-header-icon, .nn-list-group-header-icon, .nn-file-icon) svg.svg-icon {
+    color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-sidetitles :is(.mod-left-split, .mod-right-split, .workspace-drawer) :is(.view-header-title, .workspace-drawer-header-name, .workspace-drawer-header-title, .workspace-tab-header-inner-title, .nav-header-title, .nn-pane-header-text, .nn-list-group-header-text, .nn-shortcut-header-item .nn-navitem-name) {
+    color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-sidetext :is(.mod-left-split, .mod-right-split, .workspace-drawer) :is(.nav-file-title-content, .nav-folder-title-content, .tree-item-inner, .nn-navitem:not(.nn-shortcut-header-item) .nn-navitem-name, .nn-file-name, .nn-file-name-label, .nn-file-preview, .nn-file-date, .nn-file-folder) {
+    color: var(--tld-accent-ink);
   }
   body .ivm[data-theme="obsidian"] {
     --tld-map-glass: 1;

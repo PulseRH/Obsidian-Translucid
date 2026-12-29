@@ -23,11 +23,12 @@ The bar slides away after the configured hide delay when you leave the window.
 Windows also stops reporting hover over native drag areas, so grab a gap or
 the top strip within that delay. Crossing a gap briefly keeps the bar in place.
 
-### Accent colour everywhere
-Enable **Style Settings → Translucid → Glass & colour → Accent colour everywhere**
-to use the Appearance accent for active tabs, toolbar icons, note headings, links,
-list markers, quote borders, Settings headings and sidebar selections including
-Notebook Navigator. Text and icons adjust the accent lightness for readability.
+### Accent colour by element
+Open **Style Settings → Translucid → Accent colour by element** and turn on
+**Enable accent colours**. Choose where to use the accent from Appearance.
+Sidebar icons, titles and text have separate switches for the native sidebars
+and Notebook Navigator. Selected items have their own switch. The main switch
+keeps the previous **Accent colour everywhere** preference.
 
 ### Maps of the Ideaverse
 Choose **Match Obsidian** for a frosted map frame and toolbar. The stock plugin
