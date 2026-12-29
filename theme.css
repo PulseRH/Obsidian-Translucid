@@ -4110,6 +4110,14 @@ body.theme-light {
    (Excalibrain is appended by the build ahead of this section; it is scoped
    to Excalibrain panes and always on in v0.1.)
    ===================================================================== */
+  /* Maps of the Ideaverse repaints its canvas with --bg every frame.
+     An opaque fill erases the previous frame even on a glass workspace. */
+  body .ivm[data-theme="obsidian"],
+  body .ivm-tip[data-theme="obsidian"] {
+    --bg: var(--color-base-00);
+    --panel: var(--color-base-10);
+  }
+
   :root {
     --copilot-glass-fill: rgba(255, 255, 255, 0.045);
     --copilot-glass-fill-hover: rgba(255, 255, 255, 0.09);

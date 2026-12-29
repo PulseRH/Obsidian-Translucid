@@ -23,6 +23,11 @@ The bar slides away after the configured hide delay when you leave the window.
 Windows also stops reporting hover over native drag areas, so grab a gap or
 the top strip within that delay. Crossing a gap briefly keeps the bar in place.
 
+### Maps of the Ideaverse
+Choose **Match Obsidian** in the map plugin. The map and panels use solid
+colours from the current light or dark palette so panning clears old frames.
+Other map themes keep their own colours.
+
 ### Mobile top bar
 Enable **Style Settings → Translucid → Mobile navigation → Top bar gradient blur**
 to frost the top mobile navigation bar. Two overlapping passes use curved fades
