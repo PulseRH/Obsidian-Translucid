@@ -35,6 +35,12 @@ settings:
     level: 1
     collapsed: false
   -
+    id: tld-accent-everywhere
+    title: Accent colour everywhere
+    description: Use the Appearance accent for active tabs, toolbar icons, headings, links, list markers and navigation selections, including Notebook Navigator.
+    type: class-toggle
+    default: false
+  -
     id: settings-glass-color
     title: Settings glass colour
     description: Overlay colour for the Settings window (light mode).
@@ -2135,6 +2141,56 @@ settings:
    to Excalibrain panes and always on in v0.1.)
    ===================================================================== */
 @layer plugins {
+  /* Use the vault accent for emphasis. Keep dark accents readable on dark
+     backgrounds and pale accents readable on light backgrounds. */
+  body.tld-accent-everywhere {
+    --tld-accent-ink: hsl(var(--accent-h), var(--accent-s), max(65%, var(--accent-l)));
+    --tld-accent-selection: color-mix(in srgb, var(--color-accent) 25%, transparent);
+    --nav-item-background-active: var(--tld-accent-selection);
+    --nav-item-color-active: var(--tld-accent-ink);
+    --tab-text-color-active: var(--tld-accent-ink);
+    --tab-text-color-focused-active: var(--tld-accent-ink);
+    --tab-text-color-focused-active-current: var(--tld-accent-ink);
+    --tab-icon-color-active: var(--tld-accent-ink);
+    --tab-icon-color-focused-active: var(--tld-accent-ink);
+    --tab-icon-color-focused-active-current: var(--tld-accent-ink);
+  }
+  body.theme-light.tld-accent-everywhere {
+    --tld-accent-ink: hsl(var(--accent-h), var(--accent-s), min(34%, var(--accent-l)));
+  }
+  body.tld-accent-everywhere :is(.markdown-rendered, .markdown-source-view) {
+    --h1-color: var(--tld-accent-ink);
+    --h2-color: var(--tld-accent-ink);
+    --h3-color: var(--tld-accent-ink);
+    --h4-color: var(--tld-accent-ink);
+    --h5-color: var(--tld-accent-ink);
+    --h6-color: var(--tld-accent-ink);
+    --link-color: var(--tld-accent-ink);
+    --link-external-color: var(--tld-accent-ink);
+    --list-marker-color: var(--tld-accent-ink);
+    --blockquote-border-color: var(--color-accent);
+  }
+  body.tld-accent-everywhere :is(.view-header, .workspace-ribbon, .mobile-navbar, .mobile-toolbar, .status-bar, .bases-toolbar) {
+    --icon-color: var(--tld-accent-ink);
+    --icon-color-active: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere :is(.view-header, .workspace-ribbon, .mobile-navbar, .mobile-toolbar, .status-bar, .bases-toolbar) .clickable-icon:not(.mod-warning):not([aria-disabled="true"]),
+  body.tld-accent-everywhere .workspace-tab-header.is-active :is(.workspace-tab-header-inner-title, .workspace-tab-header-inner-icon),
+  body.tld-accent-everywhere .modal.mod-settings .vertical-tab-nav-item.is-active,
+  body.tld-accent-everywhere .modal.mod-settings .setting-item-heading .setting-item-name {
+    color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere .workspace-split.mod-root .workspace-tab-header-container-inner .workspace-tab-header.is-active,
+  body.tld-accent-everywhere .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container-inner .workspace-tab-header.is-active .workspace-tab-header-inner {
+    background-color: var(--tld-accent-selection) !important;
+  }
+  body.tld-accent-everywhere .notebook-navigator {
+    --nn-theme-navitem-selected-bg: var(--tld-accent-selection);
+    --nn-theme-file-selected-bg: var(--tld-accent-selection);
+    --nn-theme-navitem-selected-icon-color: var(--tld-accent-ink);
+    --nn-theme-navitem-selected-name-color: var(--tld-accent-ink);
+    --nn-theme-file-selected-name-color: var(--tld-accent-ink);
+  }
   body .ivm[data-theme="obsidian"] {
     --tld-map-glass: 1;
     background: color-mix(in srgb, var(--color-base-00) 38%, transparent);
