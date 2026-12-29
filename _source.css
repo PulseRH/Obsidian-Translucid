@@ -2135,6 +2135,15 @@ settings:
    to Excalibrain panes and always on in v0.1.)
    ===================================================================== */
 @layer plugins {
+  body .ivm[data-theme="obsidian"] {
+    --tld-map-glass: 1;
+    background: color-mix(in srgb, var(--color-base-00) 38%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  body .ivm[data-theme="obsidian"] :is(header, .trail) {
+    background: color-mix(in srgb, var(--bg) 45%, transparent);
+  }
   /* Maps of the Ideaverse repaints its canvas with --bg every frame.
      An opaque fill erases the previous frame even on a glass workspace. */
   body .ivm[data-theme="obsidian"],
