@@ -13,6 +13,13 @@ A translucent glass theme for Obsidian, consolidated from 13 personal snippets.
 - `_build.ps1` — assembles `theme.css` from these three local source files.
 - `manifest.json` — theme metadata.
 
+### Mobile top bar
+Enable **Style Settings → Translucid → Mobile navigation → Top bar gradient blur**
+to frost the top mobile navigation bar. **Top bar blur strength** controls the blur;
+**Top bar fade length** controls how far it fades into the page. Disabled by default.
+The effect covers the safe area and follows native bar hiding without changing
+button positions, tap targets or the glass sidebar.
+
 ## Architecture
 The theme is a normal **unlayered** stylesheet. Ordering is by SOURCE POSITION —
 the build emits base first, then features, so features override the base:

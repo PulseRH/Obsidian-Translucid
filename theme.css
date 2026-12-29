@@ -81,6 +81,37 @@ settings:
     step: 1
     format: '%'
   -
+    id: translucid-mobile-nav-header
+    title: Mobile navigation
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: tld-mobile-nav-gradient
+    title: Top bar gradient blur
+    description: Frost the top mobile navigation bar, fading smoothly into the page below.
+    type: class-toggle
+    default: false
+  -
+    id: tld-mobile-nav-blur
+    title: Top bar blur strength
+    type: variable-number-slider
+    default: 20
+    min: 0
+    max: 40
+    step: 1
+    format: px
+  -
+    id: tld-mobile-nav-fade
+    title: Top bar fade length
+    description: Distance below the bar over which the frost fades away.
+    type: variable-number-slider
+    default: 48
+    min: 8
+    max: 120
+    step: 4
+    format: px
+  -
     id: translucid-layout-header
     title: Layout widths
     type: heading
@@ -4328,6 +4359,27 @@ body.theme-light {
     display: none;
   }
 
+  /* Paint behind controls in the header's existing stacking context. Preserve
+     native hidden-nav ::after and Android's above-header safe-area coverage. */
+  body.is-mobile.tld-mobile-nav-gradient .workspace-split.mod-root .view-header {
+    background: transparent !important;
+    overflow: visible;
+  }
+  body.is-mobile.tld-mobile-nav-gradient .workspace-split.mod-root .view-header::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(-1 * max(var(--safe-area-inset-top, 0px), var(--view-header-top-offset, 0px)));
+    bottom: calc(-1 * var(--tld-mobile-nav-fade, 48px));
+    height: auto;
+    z-index: -1;
+    pointer-events: none;
+    background: transparent;
+    -webkit-backdrop-filter: blur(var(--tld-mobile-nav-blur, 20px));
+    backdrop-filter: blur(var(--tld-mobile-nav-blur, 20px));
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px)), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--tld-mobile-nav-fade, 48px)), transparent 100%);
+  }
   /* The phone workspace also applies backdrop blur (including Background
      Switcher). Keep that frost behind the UI, rather than making the whole
      workspace another backdrop root that blocks section-level blur. */
