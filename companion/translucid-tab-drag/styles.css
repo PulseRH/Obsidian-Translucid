@@ -1,0 +1,25 @@
+body.tld-tab-pushdown.is-frameless .workspace-split.mod-root .workspace-tabs > .workspace-tab-header-container.tld-drag-open {
+  translate: 0 0;
+  visibility: visible;
+  transition: translate var(--tld-tab-motion) !important;
+}
+body.tld-tab-pushdown.is-frameless .workspace-split.mod-root .workspace-tabs:has(> .tld-drag-open) .workspace-leaf-content {
+  padding-top: 40px !important;
+  transition: padding-top var(--tld-tab-motion);
+}
+body.tld-tab-pushdown.is-frameless .tld-drag-overlay {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 40px;
+  pointer-events: none;
+  z-index: 63;
+}
+.tld-drag-overlay > div {
+  position: absolute;
+  pointer-events: auto;
+  -webkit-app-region: drag;
+}
+body:not(.tld-tab-pushdown.is-frameless) .tld-drag-overlay,
+body:has(.modal-container, .menu, .prompt) .tld-drag-overlay {
+  display: none;
+}

@@ -1,0 +1,9 @@
+{
+  "id": "translucid-tab-drag",
+  "name": "Translucid Tab Drag",
+  "version": "1.0.0",
+  "minAppVersion": "1.6.0",
+  "description": "Keeps Translucid's push-down tabs open over native window drag areas.",
+  "author": "Translucid",
+  "isDesktopOnly": true
+}
