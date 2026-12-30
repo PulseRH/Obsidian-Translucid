@@ -413,20 +413,20 @@ settings:
   -
     id: tld-native-header-spacing-desktop
     title: Native page header button spacing (desktop)
-    description: Extra space between native navigation and page actions. Customizable Page Header buttons keep their own spacing.
+    description: Controls the header row, including Commander and InfraNodus. Negative values tighten button padding. Customizable Page Header retains its own extra margins.
     type: variable-number-slider
     default: 0
-    min: 0
+    min: -8
     max: 30
     step: 1
     format: px
   -
     id: tld-native-header-spacing-mobile
     title: Native page header button spacing (mobile)
-    description: Extra space between native navigation and page actions. Customizable Page Header buttons keep their own spacing.
+    description: Controls the header row, including Commander and InfraNodus. Negative values tighten button padding. Customizable Page Header retains its own extra margins.
     type: variable-number-slider
     default: 0
-    min: 0
+    min: -8
     max: 30
     step: 1
     format: px
@@ -2994,18 +2994,35 @@ body.theme-light {
    CHROME — tabs, titlebar, sidebars
    ===================================================================== */
 
-  /* Space native controls only. The trailing menu keeps its outer edge. */
+  /* Set spacing once per row, even when plugins reorder the actions. */
   body:not(.is-mobile) .view-header {
     --tld-native-header-spacing: var(--tld-native-header-spacing-desktop, 0px);
   }
   body.is-mobile .view-header {
     --tld-native-header-spacing: var(--tld-native-header-spacing-mobile, 0px);
   }
-  body .view-header .view-header-nav-buttons {
-    column-gap: var(--tld-native-header-spacing);
+  body .view-header :is(.view-header-nav-buttons, .view-actions) {
+    column-gap: max(0px, var(--tld-native-header-spacing));
+    --tld-header-tighten: clamp(-8px, var(--tld-native-header-spacing), 0px);
   }
-  body .view-header .view-actions > .view-action:is(.mod-bookmark, .mod-webviewer, .mod-view-mode):not(.page-header-button, :last-child) {
-    margin-inline-end: var(--tld-native-header-spacing);
+  /* Cancel Commander margins without changing the plugin's custom buttons. */
+  body .view-header .view-actions > .view-action:not(.page-header-button) {
+    margin-inline: 0;
+  }
+  body:not(.is-mobile) .view-header :is(.view-header-nav-buttons > .clickable-icon, .view-actions > .view-action:not(.page-header-button)) {
+    padding-inline: calc(6px + var(--tld-header-tighten) / 2);
+  }
+  body.is-phone .view-header .view-actions {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  body.is-phone .view-header .view-actions > .view-action:not(.page-header-button) {
+    flex-shrink: 1;
+    min-width: calc(var(--icon-size) + 4px);
+  }
+  body.is-mobile .view-header :is(.view-header-nav-buttons > .clickable-icon, .view-actions > .view-action:not(.page-header-button)) {
+    width: calc(var(--view-header-height) + var(--tld-header-tighten));
+    padding-inline: 2px;
   }
 
   /* -------- Safari-style tab pills (safaritabs styling.css) -------- */
