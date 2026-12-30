@@ -113,6 +113,41 @@ settings:
     type: class-toggle
     default: true
   -
+    id: tld-accent-inactive-tabs
+    title: Inactive tab titles
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-inactive-icons
+    title: Inactive tab icons
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-navigator
+    title: Link Navigator inlinks and outlinks
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-commander
+    title: Commander page header icons
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-bases-views
+    title: Bases view menu and result count
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-bases-tabs
+    title: Bases Quick Switcher tabs
+    type: class-toggle
+    default: true
+  -
+    id: tld-accent-bases-actions
+    title: Bases toolbar actions
+    type: class-toggle
+    default: true
+  -
     id: tld-accent-title
     title: Note title
     type: class-toggle
@@ -203,6 +238,63 @@ settings:
     max: 120
     step: 4
     format: px
+  -
+    id: translucid-settings-gradient-header
+    title: Settings panel gradient
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: tld-hide-settings-gradient
+    title: Hide complex gradient
+    description: Keep the frosted glass in Settings and the community browser.
+    type: class-toggle
+    default: false
+  -
+    id: tld-settings-gradient-strength
+    title: Gradient strength
+    type: variable-number-slider
+    default: 100
+    min: 0
+    max: 200
+    step: 5
+    format: '%'
+  -
+    id: settings-gradient-tint-1
+    title: Centre colour
+    type: variable-color
+    format: hex
+    default: '#ff4f5f'
+  -
+    id: settings-gradient-tint-2
+    title: Upper left of centre colour
+    type: variable-color
+    format: hex
+    default: '#ff8a72'
+  -
+    id: settings-gradient-tint-3
+    title: Upper right of centre colour
+    type: variable-color
+    format: hex
+    default: '#e986b8'
+  -
+    id: settings-gradient-tint-4
+    title: Lower right colour
+    type: variable-color
+    format: hex
+    default: '#b96cff'
+  -
+    id: settings-gradient-tint-5
+    title: Lower left colour
+    type: variable-color
+    format: hex
+    default: '#ff5d9e'
+  -
+    id: settings-gradient-tint-6
+    title: Top left colour
+    type: variable-color
+    format: hex
+    default: '#ff5a1f'
   -
     id: translucid-layout-header
     title: Layout widths
@@ -1303,15 +1395,15 @@ body .modal-container:has(.vertical-tabs-container) .modal {
     /* Top layer: angled light sweep — warm-white highlight from top-left,
        fading to transparent toward bottom-right. Brightens without darkening. */
     linear-gradient(135deg,
-      rgba(255, 250, 235, 0.10) 0%,
-      rgba(255, 250, 235, 0.04) 28%,
+      rgba(255, 250, 235, calc(var(--tld-settings-gradient-strength, 100%) * 0.10)) 0%,
+      rgba(255, 250, 235, calc(var(--tld-settings-gradient-strength, 100%) * 0.04)) 28%,
       transparent 58%) 0,
-    radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--settings-gradient-tint-6) 42%, transparent) 0%, transparent 30%),
-    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--settings-gradient-tint-1) 34%, transparent) 0%, transparent 55%),
-    radial-gradient(circle at 42% 42%, color-mix(in srgb, var(--settings-gradient-tint-2) 30%, transparent) 0%, transparent 32%),
-    radial-gradient(circle at 60% 44%, color-mix(in srgb, var(--settings-gradient-tint-3) 28%, transparent) 0%, transparent 34%),
-    radial-gradient(circle at 45% 62%, color-mix(in srgb, var(--settings-gradient-tint-5) 26%, transparent) 0%, transparent 36%),
-    radial-gradient(circle at 62% 62%, color-mix(in srgb, var(--settings-gradient-tint-4) 24%, transparent) 0%, transparent 38%),
+    radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--settings-gradient-tint-6) calc(var(--tld-settings-gradient-strength, 100%) * 0.42), transparent) 0%, transparent 30%),
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--settings-gradient-tint-1) calc(var(--tld-settings-gradient-strength, 100%) * 0.34), transparent) 0%, transparent 55%),
+    radial-gradient(circle at 42% 42%, color-mix(in srgb, var(--settings-gradient-tint-2) calc(var(--tld-settings-gradient-strength, 100%) * 0.3), transparent) 0%, transparent 32%),
+    radial-gradient(circle at 60% 44%, color-mix(in srgb, var(--settings-gradient-tint-3) calc(var(--tld-settings-gradient-strength, 100%) * 0.28), transparent) 0%, transparent 34%),
+    radial-gradient(circle at 45% 62%, color-mix(in srgb, var(--settings-gradient-tint-5) calc(var(--tld-settings-gradient-strength, 100%) * 0.26), transparent) 0%, transparent 36%),
+    radial-gradient(circle at 62% 62%, color-mix(in srgb, var(--settings-gradient-tint-4) calc(var(--tld-settings-gradient-strength, 100%) * 0.24), transparent) 0%, transparent 38%),
     /* Bottom layer = the SAME translucent glass as [light transparnt theme] - Copy,
        so the background image shows through and brightness matches the original. */
     color-mix(in srgb, var(--settings-glass-color) var(--settings-glass-opacity), transparent) !important;
@@ -4099,6 +4191,9 @@ body.theme-light {
    the stock ones. Defaults = current effective values.
    ===================================================================== */
   /* Settings modal width (min() clamps to the window on small screens). */
+  body.tld-hide-settings-gradient :is(.modal.mod-settings, .modal.mod-community-modal, .modal.mod-community-plugin, .modal:has(.vertical-tabs-container), .modal-container:has(.vertical-tabs-container) .modal) {
+    background-image: none !important;
+  }
   body:not(.is-phone) .modal.mod-settings {
     --modal-width: min(var(--tld-settings-width, 90vw), calc(100vw - 40px));
     --modal-max-width: min(var(--tld-settings-width, 1100px), calc(100vw - 40px));
@@ -4252,6 +4347,15 @@ body.theme-light {
   }
   body.tld-accent-everywhere.tld-accent-toolbar :is(.mod-root .view-header, .workspace-ribbon, .mobile-navbar, .mobile-toolbar, .status-bar, .bases-toolbar) .clickable-icon:not(.mod-warning):not([aria-disabled="true"]) {
     color: var(--tld-accent-ink);
+  }
+  body.tld-accent-everywhere.tld-accent-inactive-tabs .workspace-split.mod-root .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
+  body.tld-accent-everywhere.tld-accent-inactive-icons .workspace-split.mod-root .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-icon,
+  body.tld-accent-everywhere.tld-accent-navigator .mod-root :is(.view-header, .mobile-link-navigator) :is(.link-navigator-inlinks, .link-navigator-outlinks),
+  body.tld-accent-everywhere.tld-accent-commander .mod-root .view-header .view-actions .cmdr-page-header:not(.mod-warning):not([aria-disabled="true"]),
+  body.tld-accent-everywhere.tld-accent-bases-views .bases-toolbar :is(.bases-toolbar-views-menu, .bases-toolbar-results-menu) :is(.text-icon-button, .text-button-icon, .text-button-label),
+  body.tld-accent-everywhere.tld-accent-bases-tabs .bases-toolbar .bqs-tabs .bqs-tab :is(.bqs-tab-icon, .bqs-tab-label),
+  body.tld-accent-everywhere.tld-accent-bases-actions .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-views-menu, .bases-toolbar-results-menu) .text-icon-button:not([aria-disabled="true"], .is-disabled) :is(.text-button-icon, .text-button-label) {
+    color: var(--tld-accent-ink) !important;
   }
   body.tld-accent-everywhere.tld-accent-title .mod-root :is(.inline-title, .view-header-title) {
     color: var(--tld-accent-ink);
