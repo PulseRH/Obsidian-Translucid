@@ -2227,6 +2227,29 @@ settings:
    to Excalibrain panes and always on in v0.1.)
    ===================================================================== */
 @layer plugins {
+  /* Community Plugins store. Let the cards sample the modal gradient. */
+  body .modal.mod-community-plugin > .modal-content {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body .modal.mod-community-plugin .community-modal-details {
+    border-inline-start: none !important;
+  }
+  body .modal.mod-community-plugin .community-modal-search-results-wrapper {
+    border-top: none !important;
+  }
+  body .modal.mod-community-plugin .community-item {
+    border-color: transparent !important;
+    background: color-mix(in srgb, var(--color-base-00) 32%, transparent) padding-box !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+    backdrop-filter: blur(18px) saturate(1.15);
+  }
+  body .modal.mod-community-plugin .community-item:hover {
+    background-color: color-mix(in srgb, var(--color-base-00) 50%, transparent) !important;
+  }
+  body .modal.mod-community-plugin .community-item.is-selected {
+    background-color: color-mix(in srgb, var(--color-accent) 24%, var(--color-base-00) 42%) !important;
+  }
   /* Use the vault accent for emphasis. Keep dark accents readable on dark
      backgrounds and pale accents readable on light backgrounds. */
   body.tld-accent-everywhere {
