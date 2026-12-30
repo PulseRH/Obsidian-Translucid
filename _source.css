@@ -1801,19 +1801,19 @@ settings:
     inherits: true;
     initial-value: 0;
   }
-  body.styled-scrollbars.tld-scrollbar-autohide :is(.view-content, .cm-scroller, .markdown-preview-view, .markdown-embed-content, .nav-files-container, .search-result-container, .vertical-tab-content, .vertical-tab-header, .suggestion-container, .nn-navigation-pane-scroller, .nn-list-pane-scroller, .nn-shortcut-pinned-scroll, [class$="-scroll"], [class$="-scroller"], [class*="scroll-container"]) {
+  body.styled-scrollbars.tld-scrollbar-autohide :is(.view-content, .cm-scroller, .markdown-preview-view, .markdown-embed-content, .nav-files-container, .search-result-container, .vertical-tab-content, .vertical-tab-header, .community-modal-search-results-wrapper, .community-modal-details, .community-modal-info, .community-plugins-debug-list, .suggestion-container, .nn-navigation-pane-scroller, .nn-list-pane-scroller, .nn-shortcut-pinned-scroll, [class$="-scroll"], [class$="-scroller"], [class*="scroll-container"]) {
     --tld-scrollbar-alpha: 0;
     transition: --tld-scrollbar-alpha 160ms ease var(--tld-scrollbar-fade-delay, 750ms);
   }
-  body.styled-scrollbars.tld-scrollbar-autohide :is(.view-content, .cm-scroller, .markdown-preview-view, .markdown-embed-content, .nav-files-container, .search-result-container, .vertical-tab-content, .vertical-tab-header, .suggestion-container, .nn-navigation-pane-scroller, .nn-list-pane-scroller, .nn-shortcut-pinned-scroll, [class$="-scroll"], [class$="-scroller"], [class*="scroll-container"]):hover {
+  body.styled-scrollbars.tld-scrollbar-autohide :is(.view-content, .cm-scroller, .markdown-preview-view, .markdown-embed-content, .nav-files-container, .search-result-container, .vertical-tab-content, .vertical-tab-header, .community-modal-search-results-wrapper, .community-modal-details, .community-modal-info, .community-plugins-debug-list, .suggestion-container, .nn-navigation-pane-scroller, .nn-list-pane-scroller, .nn-shortcut-pinned-scroll, [class$="-scroll"], [class$="-scroller"], [class*="scroll-container"]):hover {
     --tld-scrollbar-alpha: 1;
     transition-duration: 0s;
     transition-delay: 0s;
   }
-  body.styled-scrollbars.tld-scrollbar-autohide :is(.view-content, .cm-scroller, .markdown-preview-view, .markdown-embed-content, .nav-files-container, .search-result-container, .vertical-tab-content, .vertical-tab-header, .suggestion-container, .nn-navigation-pane-scroller, .nn-list-pane-scroller, .nn-shortcut-pinned-scroll, [class$="-scroll"], [class$="-scroller"], [class*="scroll-container"])::-webkit-scrollbar-thumb {
+  body.styled-scrollbars.tld-scrollbar-autohide :is(.view-content, .cm-scroller, .markdown-preview-view, .markdown-embed-content, .nav-files-container, .search-result-container, .vertical-tab-content, .vertical-tab-header, .community-modal-search-results-wrapper, .community-modal-details, .community-modal-info, .community-plugins-debug-list, .suggestion-container, .nn-navigation-pane-scroller, .nn-list-pane-scroller, .nn-shortcut-pinned-scroll, [class$="-scroll"], [class$="-scroller"], [class*="scroll-container"])::-webkit-scrollbar-thumb {
     background-color: color-mix(in srgb, var(--tld-scroll-thumb) calc(var(--tld-scrollbar-alpha) * 100%), transparent);
   }
-  body.styled-scrollbars.tld-scrollbar-autohide :is(.view-content, .cm-scroller, .markdown-preview-view, .markdown-embed-content, .nav-files-container, .search-result-container, .vertical-tab-content, .vertical-tab-header, .suggestion-container, .nn-navigation-pane-scroller, .nn-list-pane-scroller, .nn-shortcut-pinned-scroll, [class$="-scroll"], [class$="-scroller"], [class*="scroll-container"])::-webkit-scrollbar-thumb:active {
+  body.styled-scrollbars.tld-scrollbar-autohide :is(.view-content, .cm-scroller, .markdown-preview-view, .markdown-embed-content, .nav-files-container, .search-result-container, .vertical-tab-content, .vertical-tab-header, .community-modal-search-results-wrapper, .community-modal-details, .community-modal-info, .community-plugins-debug-list, .suggestion-container, .nn-navigation-pane-scroller, .nn-list-pane-scroller, .nn-shortcut-pinned-scroll, [class$="-scroll"], [class$="-scroller"], [class*="scroll-container"])::-webkit-scrollbar-thumb:active {
     background-color: var(--tld-scroll-thumb);
   }
 
