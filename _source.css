@@ -411,6 +411,26 @@ settings:
     level: 1
     collapsed: true
   -
+    id: tld-native-header-spacing-desktop
+    title: Native page header button spacing (desktop)
+    description: Extra space between native navigation and page actions. Customizable Page Header buttons keep their own spacing.
+    type: variable-number-slider
+    default: 0
+    min: 0
+    max: 30
+    step: 1
+    format: px
+  -
+    id: tld-native-header-spacing-mobile
+    title: Native page header button spacing (mobile)
+    description: Extra space between native navigation and page actions. Customizable Page Header buttons keep their own spacing.
+    type: variable-number-slider
+    default: 0
+    min: 0
+    max: 30
+    step: 1
+    format: px
+  -
     id: tld-safari-tabs
     title: Safari-style tab pills
     type: class-toggle
@@ -970,6 +990,20 @@ settings:
    CHROME — tabs, titlebar, sidebars
    ===================================================================== */
 @layer chrome {
+
+  /* Space native controls only. The trailing menu keeps its outer edge. */
+  body:not(.is-mobile) .view-header {
+    --tld-native-header-spacing: var(--tld-native-header-spacing-desktop, 0px);
+  }
+  body.is-mobile .view-header {
+    --tld-native-header-spacing: var(--tld-native-header-spacing-mobile, 0px);
+  }
+  body .view-header .view-header-nav-buttons {
+    column-gap: var(--tld-native-header-spacing);
+  }
+  body .view-header .view-actions > .view-action:is(.mod-bookmark, .mod-webviewer, .mod-view-mode):not(.page-header-button, :last-child) {
+    margin-inline-end: var(--tld-native-header-spacing);
+  }
 
   /* -------- Safari-style tab pills (safaritabs styling.css) -------- */
   body.tld-safari-tabs.theme-light {
